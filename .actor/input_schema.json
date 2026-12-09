@@ -1,0 +1,50 @@
+{
+    "title": "Mexico SAT 69-B RFC Checker input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "rfcs": {
+            "title": "RFCs to check (Mexico SAT tax IDs)",
+            "type": "array",
+            "description": "List of Mexican RFCs (Registro Federal de Contribuyentes, 12 chars for companies, 13 for individuals) to check against the SAT Article 69-B CFF list (EFOS / simulated-invoice issuers). Case and spaces are ignored. Each RFC produces one result per listing (or one NOT_LISTED result).",
+            "editor": "stringList",
+            "default": []
+        },
+        "companyNames": {
+            "title": "Company names (partial / fuzzy search)",
+            "type": "array",
+            "description": "Optional taxpayer names (razón social) to search in the SAT 69-B list. Matches are case-, accent- and legal-suffix-insensitive (e.g. 'S.A. de C.V.' is ignored). Substring matches are returned as PARTIAL_NAME, approximate ones as FUZZY_NAME.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeNotFound": {
+            "title": "Include clean results (NOT_LISTED)",
+            "type": "boolean",
+            "description": "If true, RFCs and names with no match in the SAT 69-B list are also returned with status NOT_LISTED, so an AI agent gets an explicit answer for every query. Each result counts as one rfc-check event.",
+            "default": true
+        },
+        "maxMatchesPerName": {
+            "title": "Max matches per company name",
+            "type": "integer",
+            "description": "Maximum number of SAT 69-B records returned for each company name query (best matches first). Keeps output small and cheap.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "fuzzyThreshold": {
+            "title": "Fuzzy name match threshold (0-100)",
+            "type": "integer",
+            "description": "Minimum similarity score (RapidFuzz token_set_ratio, 0-100) for a FUZZY_NAME match on company names. Higher = stricter.",
+            "default": 88,
+            "minimum": 50,
+            "maximum": 100
+        },
+        "forceRefresh": {
+            "title": "Force refresh of SAT CSV cache",
+            "type": "boolean",
+            "description": "Ignore the 24-hour Key-Value Store cache (SAT_69B_CACHE) and re-download the official SAT 69-B CSV. Normally not needed.",
+            "default": false
+        }
+    },
+    "required": []
+}

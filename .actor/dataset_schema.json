@@ -1,0 +1,42 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "query": {"type": "string", "description": "Original RFC or company name queried"},
+            "match_type": {"type": "string", "enum": ["EXACT_RFC", "PARTIAL_NAME", "FUZZY_NAME", "NO_MATCH", "INVALID_RFC"]},
+            "rfc": {"type": ["string", "null"]},
+            "taxpayer_name": {"type": ["string", "null"]},
+            "status": {"type": "string", "enum": ["Presunto", "Desvirtuado", "Definitivo", "Sentencia Favorable", "NOT_LISTED"]},
+            "sat_office_number": {"type": ["string", "null"]},
+            "sat_publication_date": {"type": ["string", "null"]},
+            "dof_publication_date": {"type": ["string", "null"]},
+            "checked_at": {"type": "string"},
+            "source_url": {"type": "string"}
+        },
+        "required": ["query", "match_type", "status", "checked_at", "source_url"]
+    },
+    "views": {
+        "overview": {
+            "title": "SAT 69-B results",
+            "transformation": {
+                "fields": ["query", "match_type", "rfc", "taxpayer_name", "status", "sat_office_number", "sat_publication_date", "dof_publication_date", "checked_at", "source_url"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "query": {"label": "Query", "format": "text"},
+                    "match_type": {"label": "Match", "format": "text"},
+                    "rfc": {"label": "RFC", "format": "text"},
+                    "taxpayer_name": {"label": "Taxpayer", "format": "text"},
+                    "status": {"label": "Status", "format": "text"},
+                    "sat_office_number": {"label": "SAT office", "format": "text"},
+                    "sat_publication_date": {"label": "SAT published", "format": "text"},
+                    "dof_publication_date": {"label": "DOF published", "format": "text"},
+                    "checked_at": {"label": "Checked at", "format": "text"},
+                    "source_url": {"label": "Source", "format": "link"}
+                }
+            }
+        }
+    }
+}
