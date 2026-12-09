@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "mx-sat-69b-checker",
+    "title": "Mexico SAT 69-B EFOS Blacklist Checker (RFC Compliance)",
+    "description": "Check Mexican RFCs and company names against the official SAT Article 69-B CFF list (EFOS: Presunto, Desvirtuado, Definitivo, Sentencia Favorable). Cached, fast, pay-per-check, MCP-ready.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}
