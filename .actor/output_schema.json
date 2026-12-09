@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "SAT 69-B Compliance Results",
+    "description": "Flat JSON compliance records checked against Mexico's official SAT Article 69-B (EFOS) list.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "SAT 69-B check results",
+            "description": "Dataset items containing RFC, taxpayer name, 69-B status, SAT office number, and SAT/DOF publication dates.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
