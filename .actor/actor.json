@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "mx-sat-69b-checker",
-    "title": "Mexico SAT 69-B EFOS Blacklist Checker (RFC Compliance)",
-    "description": "Check Mexican RFCs and company names against the official SAT Article 69-B CFF list (EFOS: Presunto, Desvirtuado, Definitivo, Sentencia Favorable). Cached, fast, pay-per-check, MCP-ready.",
+    "title": "SAT 69-B Checker - Mexico EFOS Blacklist by RFC",
+    "description": "Check Mexican RFCs and company names against the official SAT Article 69-B list (EFOS, facturas falsas). Get the status of each supplier: Presunto, Definitivo, Desvirtuado, Sentencia Favorable or not listed, with SAT and DOF dates. For KYC, supplier due diligence and CFDI compliance.",
     "version": "1.0",
     "buildTag": "latest",
     "minMemoryMbytes": 256,
